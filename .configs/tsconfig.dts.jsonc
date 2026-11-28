@@ -45,7 +45,6 @@
 		"../examples", // demos, not part of the published API
 		"../node_modules",
 		"../**/* copy.mjs", // exactly "… copy.mjs"
-		"../**/* copy*.mjs", // matches "… copy 3.mjs", "… copy whatever.mjs"
-		"../tsup.config.mjs" // build config, not part of the package
+		"../**/* copy*.mjs" // matches "… copy 3.mjs", "… copy whatever.mjs"
 	]
 }

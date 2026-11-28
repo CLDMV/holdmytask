@@ -115,7 +115,7 @@ test("the holdmytask-dev condition routes require() and import() of the package 
 	assert.equal(esm.HoldMyTask, (await import("../../src/index.mjs")).HoldMyTask);
 });
 
-test("dist/main.mjs re-exports dist/index.mjs instead of carrying a second bundle", () => {
+test("dist/main.mjs re-exports dist/index.mjs instead of carrying a second copy", () => {
 	const alias = fs.readFileSync(path.join(repoRoot, "dist/main.mjs"), "utf8");
 	assert.match(alias, /from\s*["']\.\/index\.mjs["']/);
 	assert.doesNotMatch(alias, /class HoldMyTask/);
