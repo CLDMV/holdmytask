@@ -20,7 +20,7 @@
  * many times the alias is imported; `node --no-deprecation` silences it and the code lets
  * consumers filter it.
  *
- * tsup builds this as its own entry with ./index.mjs external, so dist/main.mjs imports
+ * The build compiles this as its own file, so dist/main.mjs imports
  * dist/index.mjs instead of carrying a second copy of the library.
  *
  * @module holdmytask/main
