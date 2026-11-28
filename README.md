@@ -19,7 +19,8 @@ Use it with callbacks or promises, from ESM or CommonJS, with full TypeScript de
 ### Latest: v3.0.0 (November 2026)
 
 - **`require()` returns the module object** — the CommonJS entry is now the generic CLDMV shim, so `require("@cldmv/holdmytask")` gives the same exports as `import` (`HoldMyTask`, the aliases, `default` and the `create*` factories) instead of the class itself. Use `const { HoldMyTask } = require("@cldmv/holdmytask")`; ESM `import` is unchanged ([#116](https://github.com/CLDMV/holdmytask/pull/116)).
-- **Superseded CI runs are cancelled** — `ci.yml` adopts the v4.46.0 concurrency block, and `npm test` now also runs the suite against the build ([#117](https://github.com/CLDMV/holdmytask/pull/117), [#103](https://github.com/CLDMV/holdmytask/pull/103)).
+- **One file per module in `dist/`** — the build no longer bundles with tsup; `dist/` mirrors `src/` with each file minified in place, and the entry points and exports are unchanged ([#119](https://github.com/CLDMV/holdmytask/pull/119)).
+- **Tooling** — superseded CI runs are cancelled, `npm test` also runs the suite against the build, and the CLDMV dev tools are bumped ([#117](https://github.com/CLDMV/holdmytask/pull/117), [#103](https://github.com/CLDMV/holdmytask/pull/103), [#120](https://github.com/CLDMV/holdmytask/pull/120)).
 - [View full v3.0.0 Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v3/v3.0.0.md)
 
 ### Recent Releases
