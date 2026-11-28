@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/holdmytask
- *	@Filename: /tsup.config.mjs
+ *	@Filename: tsup.config.mjs
  *	@Date: 2026-11-01T00:00:00-07:00 (1793516400)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T16:28:47-08:00 (1793579327)
+ *	@Last modified time: 2026-11-28T10:02:01-08:00 (1795888921)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *

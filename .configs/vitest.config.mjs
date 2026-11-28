@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/holdmytask
- *	@Filename: /.configs/vitest.config.mjs
+ *	@Filename: .configs/vitest.config.mjs
  *	@Date: 2025-11-09T18:48:36-08:00 (1762742916)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-07T21:19:44-08:00 (1794115184)
+ *	@Last modified time: 2026-11-28T10:01:50-08:00 (1795888910)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
