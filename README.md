@@ -16,17 +16,19 @@ Use it with callbacks or promises, from ESM or CommonJS, with full TypeScript de
 
 ## ✨ What's New
 
-### Latest: v2.1.2 (November 2026)
+### Latest: v3.0.0 (November 2026)
 
-- **Tooling release, no library changes** — the vitest config now uses `devCondition()` from `@cldmv/configs`, so tests really run against `src/` through the `holdmytask-dev` export condition, and the type scripts are renamed to the fleet names `types:check` and `types:build` ([#99](https://github.com/CLDMV/holdmytask/pull/99), [#101](https://github.com/CLDMV/holdmytask/pull/101)).
-- [View full v2.1.2 Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.1.2.md)
+- **`require()` returns the module object** — the CommonJS entry is now the generic CLDMV shim, so `require("@cldmv/holdmytask")` gives the same exports as `import` (`HoldMyTask`, the aliases, `default` and the `create*` factories) instead of the class itself. Use `const { HoldMyTask } = require("@cldmv/holdmytask")`; ESM `import` is unchanged ([#116](https://github.com/CLDMV/holdmytask/pull/116)).
+- **One file per module in `dist/`** — the build no longer bundles with tsup; `dist/` mirrors `src/` with each file minified in place, and the entry points and exports are unchanged ([#119](https://github.com/CLDMV/holdmytask/pull/119)).
+- **Tooling** — superseded CI runs are cancelled, `npm test` also runs the suite against the build, and the CLDMV dev tools are bumped ([#117](https://github.com/CLDMV/holdmytask/pull/117), [#103](https://github.com/CLDMV/holdmytask/pull/103), [#120](https://github.com/CLDMV/holdmytask/pull/120)).
+- [View full v3.0.0 Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v3/v3.0.0.md)
 
 ### Recent Releases
 
+- **v2.1.2** (November 2026) — Tooling release: vitest config uses `devCondition()`, type scripts renamed to `types:check` and `types:build` ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.1.2.md))
 - **v2.1.1** (November 2026) — `engines.node` is the runtime floor again (`>=18.12.0`); the 22.22.0 toolchain floor moves to `devEngines` ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.1.1.md))
-- **v2.1.0** (November 2026) — Built with tsup from `src/` into `dist/`, `@cldmv/holdmytask/main` becomes a deprecated alias of the root, and `engines.node` went to `>=22.22.0` ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.1.0.md))
+- **v2.1.0** (November 2026) — Built from `src/` into `dist/`, `@cldmv/holdmytask/main` becomes a deprecated alias of the root, and `engines.node` went to `>=22.22.0` ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.1.0.md))
 - **v2.0.6** (October 2026) — Development dependency updates only (`eslint`, `globals`, `@cldmv/vitest-runner`, `@types/node`); the published package is unchanged ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.0.6.md))
-- **v2.0.5** (October 2026) — Task-level `postDelay` / `startDelay` honored, failing callback tasks no longer crash the process, and header tooling on fix-headers 2.2.0 ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.0.5.md))
 
 📚 **For complete version history and detailed release notes, see the [docs/changelog/](https://github.com/CLDMV/holdmytask/tree/master/docs/changelog/) folder.**
 
@@ -131,8 +133,8 @@ import * as HoldMyTaskLib from "@cldmv/holdmytask";
 // Uses optimized distribution files
 
 // CommonJS (Node.js ^20.19.0 || >=22.13.0)
-const HoldMyTask = require("@cldmv/holdmytask"); // the class itself
-const { HoldMyTask: Named } = require("@cldmv/holdmytask"); // or by name
+const { HoldMyTask } = require("@cldmv/holdmytask"); // require() returns the module object, same names as import
+const holdmytask = require("@cldmv/holdmytask"); // holdmytask.HoldMyTask, holdmytask.createQueue(), holdmytask.default
 ```
 
 ### Common Queue System Aliases
@@ -1938,8 +1940,11 @@ setInterval(() => {
 ## 🧪 Testing & Development
 
 ```bash
-# Run tests (vitest suite + CommonJS entry tests)
+# Run tests (vitest suite on src/, CommonJS entry tests, and the suite again on the build)
 npm test
+
+# Build, then run the vitest suite against dist/
+npm run test:dist
 
 # Run tests with coverage
 npm run coverage

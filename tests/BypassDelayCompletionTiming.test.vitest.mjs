@@ -1,20 +1,20 @@
 /**
  *
  *	@Project: @cldmv/holdmytask
- *	@Filename: /tests/BypassDelayCompletionTiming.test.vitest.mjs
+ *	@Filename: tests/BypassDelayCompletionTiming.test.vitest.mjs
  *	@Date: 2026-08-08T23:20:02-07:00 (1786256402)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-10-02T12:20:30-07:00 (1790968830)
+ *	@Last modified time: 2026-11-28T10:01:59-08:00 (1795888919)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
 
 import { test, expect, describe, vi } from "vitest";
-import { HoldMyTask } from "../src/hold-my-task.mjs";
+import { HoldMyTask } from "@cldmv/holdmytask";
 
 // Isolated from HoldMyTask.test.vitest.mjs: this test hangs until the 30s Vitest
 // timeout on the `lts/*` CI matrix job specifically (never on the explicit 20/22/24

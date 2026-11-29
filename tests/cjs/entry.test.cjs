@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/holdmytask
- *	@Filename: /tests/cjs/entry.test.cjs
+ *	@Filename: tests/cjs/entry.test.cjs
  *	@Date: 2026-10-03T00:00:00-07:00 (1791010800)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T16:28:47-08:00 (1793579327)
+ *	@Last modified time: 2026-11-28T10:02:00-08:00 (1795888920)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -29,7 +29,6 @@ const path = require("node:path");
 
 const repoRoot = path.resolve(__dirname, "../..");
 
-const CJS_KEYS = ["HoldMyTask", "Queue", "QueueManager", "TaskManager", "TaskProcessor", "TaskQueue", "queue"];
 const ESM_KEYS = [
 	"HoldMyTask",
 	"Queue",
@@ -44,27 +43,35 @@ const ESM_KEYS = [
 	"default",
 	"queue"
 ];
+const FACTORIES = ["createHoldMyTask", "createQueue", "createTaskManager", "createTaskProcessor"];
 
 /**
- * Checks that a CJS entry keeps the historical shape: the class itself as module.exports,
- * with the class aliases as properties, all the same object as the ESM entry's default.
- * @param {Function} required - What require() returned.
+ * Checks the generic shim's shape: the module object (not the class), with the same
+ * values as the ESM entry under every name, plus __esModule.
+ * @param {object} required - What require() returned.
  * @param {object} esm - The ESM namespace of the sibling index.mjs.
  */
 function assertSameShape(required, esm) {
-	assert.equal(typeof required, "function");
-	assert.deepEqual(Object.keys(required).sort(), CJS_KEYS);
+	assert.equal(typeof required, "object");
 	assert.deepEqual(Object.keys(esm).sort(), ESM_KEYS);
-	assert.equal(required, esm.default);
-	for (const key of CJS_KEYS) assert.equal(required[key], esm[key], key);
+	assert.deepEqual(
+		Object.keys(required)
+			.filter((key) => key !== "__esModule")
+			.sort(),
+		ESM_KEYS
+	);
+	assert.equal(required.default, required.HoldMyTask);
+	for (const key of FACTORIES) assert.equal(typeof required[key], "function", key);
+	for (const key of ESM_KEYS) assert.equal(required[key], esm[key], key);
 }
 
-test("dist: require() returns the same HoldMyTask object as import", async () => {
-	const HoldMyTask = require("../../dist/index.cjs");
+test("dist: require() returns the module object with the same values as import", async () => {
+	const required = require("../../dist/index.cjs");
 	const esm = await import("../../dist/index.mjs");
-	assertSameShape(HoldMyTask, esm);
+	assertSameShape(required, esm);
 
 	// Cheap smoke call - no timers running (autoStart: false), destroy immediately.
+	const { HoldMyTask } = required;
 	const instance = new HoldMyTask({ autoStart: false });
 	assert.ok(instance instanceof HoldMyTask);
 	assert.equal(HoldMyTask.name, "HoldMyTask");
@@ -108,7 +115,7 @@ test("the holdmytask-dev condition routes require() and import() of the package 
 	assert.equal(esm.HoldMyTask, (await import("../../src/index.mjs")).HoldMyTask);
 });
 
-test("dist/main.mjs re-exports dist/index.mjs instead of carrying a second bundle", () => {
+test("dist/main.mjs re-exports dist/index.mjs instead of carrying a second copy", () => {
 	const alias = fs.readFileSync(path.join(repoRoot, "dist/main.mjs"), "utf8");
 	assert.match(alias, /from\s*["']\.\/index\.mjs["']/);
 	assert.doesNotMatch(alias, /class HoldMyTask/);

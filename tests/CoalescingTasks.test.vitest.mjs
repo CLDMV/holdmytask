@@ -1,19 +1,19 @@
 /**
  *
  *	@Project: @cldmv/holdmytask
- *	@Filename: /tests/CoalescingTasks.test.vitest.mjs
+ *	@Filename: tests/CoalescingTasks.test.vitest.mjs
  *	@Date: 2026-08-02T23:39:12-07:00 (1785739152)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-10-02T12:20:31-07:00 (1790968831)
+ *	@Last modified time: 2026-11-28T10:02:00-08:00 (1795888920)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
 
-import { HoldMyTask } from "../src/hold-my-task.mjs";
+import { HoldMyTask } from "@cldmv/holdmytask";
 import { describe, expect, test } from "vitest";
 
 // Helper function to create a delay

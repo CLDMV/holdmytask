@@ -1,20 +1,20 @@
 /**
  *
  *	@Project: @cldmv/holdmytask
- *	@Filename: /tests/PriorityKeyValidation.test.vitest.mjs
+ *	@Filename: tests/PriorityKeyValidation.test.vitest.mjs
  *	@Date: 2026-10-03T17:24:45-07:00 (1791073485)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-10-03T17:25:44-07:00 (1791073544)
+ *	@Last modified time: 2026-11-28T10:02:00-08:00 (1795888920)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
 
 import { test, expect, describe } from "vitest";
-import { HoldMyTask } from "../src/hold-my-task.mjs";
+import { HoldMyTask } from "@cldmv/holdmytask";
 
 // #54: priority keys that aren't integers used to be dropped (or truncated) silently.
 const collectWarnings = async (options) => {
