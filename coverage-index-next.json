@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"commit": "6934fcbdb73cff552f0ce70694b3f95f5b177ae1",
+	"commit": "0e4c2c3ab4df529b870a8f3a5d1cbbd3210a5745",
 	"files": {
 		"src/hold-my-task.mjs": {
 			"_transformDelayProperties": [
@@ -571,6 +571,7 @@
 				"tests/CallbackErrorWithoutListener.test.vitest.mjs",
 				"tests/CoalescingTasks.test.vitest.mjs",
 				"tests/CommonAliases.test.vitest.mjs",
+				"tests/EnhancedConfiguration.test.vitest.mjs",
 				"tests/HoldMyTask.test.vitest.mjs",
 				"tests/InspectionMethods.test.vitest.mjs",
 				"tests/PerPriorityConcurrency.test.vitest.mjs",
