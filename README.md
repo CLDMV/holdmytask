@@ -16,19 +16,18 @@ Use it with callbacks or promises, from ESM or CommonJS, with full TypeScript de
 
 ## ✨ What's New
 
-### Latest: v3.0.0 (November 2026)
+### Latest: v3.0.1 (December 2026)
 
-- **`require()` returns the module object** — the CommonJS entry is now the generic CLDMV shim, so `require("@cldmv/holdmytask")` gives the same exports as `import` (`HoldMyTask`, the aliases, `default` and the `create*` factories) instead of the class itself. Use `const { HoldMyTask } = require("@cldmv/holdmytask")`; ESM `import` is unchanged ([#116](https://github.com/CLDMV/holdmytask/pull/116)).
-- **One file per module in `dist/`** — the build no longer bundles with tsup; `dist/` mirrors `src/` with each file minified in place, and the entry points and exports are unchanged ([#119](https://github.com/CLDMV/holdmytask/pull/119)).
-- **Tooling** — superseded CI runs are cancelled, `npm test` also runs the suite against the build, and the CLDMV dev tools are bumped ([#117](https://github.com/CLDMV/holdmytask/pull/117), [#103](https://github.com/CLDMV/holdmytask/pull/103), [#120](https://github.com/CLDMV/holdmytask/pull/120)).
-- [View full v3.0.0 Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v3/v3.0.0.md)
+- **CJS shim synced with the package-layout template** — `src/index.cjs` now attaches `.default` and the export names when an entry exports a single value. `require("@cldmv/holdmytask")` still returns the same module object as in v3.0.0 ([#121](https://github.com/CLDMV/holdmytask/pull/121)).
+- **Dev tool bumps** — `@cldmv/configs`, `@cldmv/fix-headers`, `@cldmv/vitest-runner` and `vitest` move to their latest releases and file headers are restamped; the published package is otherwise unchanged ([#123](https://github.com/CLDMV/holdmytask/pull/123), [#124](https://github.com/CLDMV/holdmytask/pull/124)).
+- [View full v3.0.1 Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v3/v3.0.1.md)
 
 ### Recent Releases
 
+- **v3.0.0** (November 2026) — `require()` returns the module object (breaking for code that treated it as the class), and `dist/` is built one file per module ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v3/v3.0.0.md))
 - **v2.1.2** (November 2026) — Tooling release: vitest config uses `devCondition()`, type scripts renamed to `types:check` and `types:build` ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.1.2.md))
 - **v2.1.1** (November 2026) — `engines.node` is the runtime floor again (`>=18.12.0`); the 22.22.0 toolchain floor moves to `devEngines` ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.1.1.md))
 - **v2.1.0** (November 2026) — Built from `src/` into `dist/`, `@cldmv/holdmytask/main` becomes a deprecated alias of the root, and `engines.node` went to `>=22.22.0` ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.1.0.md))
-- **v2.0.6** (October 2026) — Development dependency updates only (`eslint`, `globals`, `@cldmv/vitest-runner`, `@types/node`); the published package is unchanged ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.0.6.md))
 
 📚 **For complete version history and detailed release notes, see the [docs/changelog/](https://github.com/CLDMV/holdmytask/tree/master/docs/changelog/) folder.**
 

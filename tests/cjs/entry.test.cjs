@@ -63,6 +63,9 @@ function assertSameShape(required, esm) {
 	assert.equal(required.default, required.HoldMyTask);
 	for (const key of FACTORIES) assert.equal(typeof required[key], "function", key);
 	for (const key of ESM_KEYS) assert.equal(required[key], esm[key], key);
+	// Several distinct values: the shim must hand back the module object untouched, not decorate the class.
+	assert.ok(!Object.hasOwn(required.HoldMyTask, "default"), "HoldMyTask must not gain a .default property");
+	assert.ok(!Object.hasOwn(required.HoldMyTask, "createQueue"), "HoldMyTask must not gain the factories");
 }
 
 test("dist: require() returns the module object with the same values as import", async () => {
