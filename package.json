@@ -1,6 +1,6 @@
 {
 	"name": "@cldmv/holdmytask",
-	"version": "3.0.1",
+	"version": "3.0.2",
 	"description": "A tiny task queue that waits until your task is ready",
 	"main": "./dist/index.cjs",
 	"module": "./dist/index.mjs",
