@@ -1,7 +1,7 @@
 /**
  *
  *	@Project: @cldmv/holdmytask
- *	@Filename: src/utils.mjs
+ *	@Filename: types/src/utils.d.mts
  *	@Date: 2025-11-08T17:43:09-08:00 (1762652589)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
@@ -12,6 +12,7 @@
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
+
 /**
  * A min-heap implementation with custom comparison function.
  * Maintains the heap property where parent nodes are smaller than their children.
