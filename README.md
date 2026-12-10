@@ -18,7 +18,7 @@ Use it with callbacks or promises, from ESM or CommonJS, with full TypeScript de
 
 ### Latest: v3.0.2 (December 2026)
 
-- **Dev tooling bump, no runtime change** — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0 and `@cldmv/vitest-runner` 1.11.7, plus the `mark-implemented-dev` workflow and a `cla.yml` sync ([#126](https://github.com/CLDMV/holdmytask/pull/126), [#128](https://github.com/CLDMV/holdmytask/pull/128), [#129](https://github.com/CLDMV/holdmytask/pull/129)). The published package is unchanged.
+- **Dev tooling bump, no runtime change** — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0 and `@cldmv/vitest-runner` 2.0.0, plus the `mark-implemented-dev` workflow and a `cla.yml` sync ([#126](https://github.com/CLDMV/holdmytask/pull/126), [#128](https://github.com/CLDMV/holdmytask/pull/128), [#129](https://github.com/CLDMV/holdmytask/pull/129), [#131](https://github.com/CLDMV/holdmytask/pull/131)). The published package is unchanged.
 - [View full v3.0.2 Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v3/v3.0.2.md)
 
 ### Recent Releases
