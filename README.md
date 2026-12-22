@@ -18,7 +18,7 @@ Use it with callbacks or promises, from ESM or CommonJS, with full TypeScript de
 
 ### Latest: v3.0.3 (December 2026)
 
-- **Test runner bump, no runtime change** — `@cldmv/vitest-runner` moves to 2.2.3, which loads `flatted` from its own dependencies and passes a `--config` through to the coverage merge ([#136](https://github.com/CLDMV/holdmytask/pull/136), [#137](https://github.com/CLDMV/holdmytask/pull/137), [#141](https://github.com/CLDMV/holdmytask/pull/141)). Dev dependency only; no runtime code changed.
+- **Test runner bump, no runtime change** — `@cldmv/vitest-runner` moves to 2.2.4, which loads `flatted` from its own dependencies and passes a `--config` through to the coverage merge ([#136](https://github.com/CLDMV/holdmytask/pull/136), [#137](https://github.com/CLDMV/holdmytask/pull/137), [#141](https://github.com/CLDMV/holdmytask/pull/141), [#144](https://github.com/CLDMV/holdmytask/pull/144), [#146](https://github.com/CLDMV/holdmytask/pull/146)). `@cldmv/fix-headers` 2.9.0 and `@cldmv/configs` 1.8.1 come along too. Dev dependencies only; no runtime code changed.
 - [View full v3.0.3 Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v3/v3.0.3.md)
 
 ### Recent Releases
