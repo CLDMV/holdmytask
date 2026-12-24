@@ -16,17 +16,17 @@ Use it with callbacks or promises, from ESM or CommonJS, with full TypeScript de
 
 ## ✨ What's New
 
-### Latest: v3.0.2 (December 2026)
+### Latest: v3.0.3 (December 2026)
 
-- **Dev tooling bump, no runtime change** — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0 and `@cldmv/vitest-runner` 2.1.0, plus the `mark-implemented-dev` workflow and a `cla.yml` sync ([#126](https://github.com/CLDMV/holdmytask/pull/126), [#128](https://github.com/CLDMV/holdmytask/pull/128), [#129](https://github.com/CLDMV/holdmytask/pull/129), [#131](https://github.com/CLDMV/holdmytask/pull/131)). The published package is unchanged.
-- [View full v3.0.2 Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v3/v3.0.2.md)
+- **Test runner bump, no runtime change** — `@cldmv/vitest-runner` moves to 2.2.4, which loads `flatted` from its own dependencies and passes a `--config` through to the coverage merge ([#136](https://github.com/CLDMV/holdmytask/pull/136), [#137](https://github.com/CLDMV/holdmytask/pull/137), [#140](https://github.com/CLDMV/holdmytask/pull/140), [#141](https://github.com/CLDMV/holdmytask/pull/141), [#143](https://github.com/CLDMV/holdmytask/pull/143), [#144](https://github.com/CLDMV/holdmytask/pull/144), [#146](https://github.com/CLDMV/holdmytask/pull/146)). `@cldmv/fix-headers` 2.9.0 and `@cldmv/configs` 1.8.1 come along too. Dev dependencies only; no runtime code changed.
+- [View full v3.0.3 Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v3/v3.0.3.md)
 
 ### Recent Releases
 
+- **v3.0.2** (December 2026) — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0 and `@cldmv/vitest-runner` 2.1.0, plus the `mark-implemented-dev` workflow; no runtime change ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v3/v3.0.2.md))
 - **v3.0.1** (December 2026) — CommonJS shim synced with the package-layout template and the dev tools bumped; `require()` returns the same module object ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v3/v3.0.1.md))
 - **v3.0.0** (November 2026) — `require()` returns the module object (breaking for code that treated it as the class), and `dist/` is built one file per module ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v3/v3.0.0.md))
 - **v2.1.2** (November 2026) — Tooling release: vitest config uses `devCondition()`, type scripts renamed to `types:check` and `types:build` ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.1.2.md))
-- **v2.1.1** (November 2026) — `engines.node` is the runtime floor again (`>=18.12.0`); the 22.22.0 toolchain floor moves to `devEngines` ([Changelog](https://github.com/CLDMV/holdmytask/blob/master/docs/changelog/v2/v2.1.1.md))
 
 📚 **For complete version history and detailed release notes, see the [docs/changelog/](https://github.com/CLDMV/holdmytask/tree/master/docs/changelog/) folder.**
 
